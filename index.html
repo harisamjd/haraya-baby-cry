@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Madsaz" />
+  <meta name="theme-color" content="#FAF8F5" />
+  <title>Madsaz — Penerjemah Tangisan Bayi</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icon.svg" />
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="top-bar">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="22" height="22">
+            <circle cx="16" cy="16" r="14" fill="#E07A5F"/>
+            <path d="M10 17 Q13 21 16 17 Q19 21 22 17" fill="none" stroke="#FAF8F5" stroke-width="2.2" stroke-linecap="round"/>
+            <circle cx="12.5" cy="13" r="1.5" fill="#FAF8F5"/>
+            <circle cx="19.5" cy="13" r="1.5" fill="#FAF8F5"/>
+          </svg>
+        </div>
+        <div>
+          <h1>Madsaz</h1>
+          <p class="subtitle">Dunstan Baby Language (0–3 Bulan)</p>
+        </div>
+      </div>
+      <span class="badge-ios">iPhone PWA</span>
+    </header>
+
+    <main class="main-content">
+      <!-- TAB: DETEKSI -->
+      <section id="tab-detect" class="tab-panel active" aria-label="Deteksi Tangisan">
+        <div class="card recorder-card">
+          <div class="recorder-header">
+            <span id="status-pill" class="status-pill">Siap Merekam</span>
+            <span id="timer-display" class="timer">00:00 / 00:06</span>
+          </div>
+
+          <div class="visualizer-wrap">
+            <canvas id="waveform-canvas" width="600" height="140"></canvas>
+            <div id="acoustic-metrics" class="acoustic-metrics">
+              <span>Pitch: <strong id="metric-pitch">— Hz</strong></span>
+              <span>Centroid: <strong id="metric-centroid">— Hz</strong></span>
+              <span>Level: <strong id="metric-db">— dB</strong></span>
+            </div>
+          </div>
+
+          <div class="controls-row">
+            <button id="btn-record" class="btn-record" type="button" aria-label="Mulai rekam suara tangisan">
+              <span class="mic-ring"></span>
+              <span class="mic-core">
+                <svg id="icon-mic" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+                  <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                  <line x1="12" x2="12" y1="19" y2="22"/>
+                </svg>
+                <svg id="icon-stop" class="hidden" viewBox="0 0 24 24" width="26" height="26" fill="currentColor">
+                  <rect x="6" y="6" width="12" height="12" rx="3"/>
+                </svg>
+              </span>
+            </button>
+          </div>
+          <p id="record-hint" class="record-hint">Ketuk mikrofon untuk mendengarkan tangisan bayi selama 6 detik</p>
+
+          <div class="secondary-actions">
+            <label class="btn-secondary" for="audio-upload">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="17 8 12 3 7 8"/>
+                <line x1="12" x2="12" y1="3" y2="15"/>
+              </svg>
+              Upload Audio
+              <input id="audio-upload" type="file" accept="audio/*,video/mp4,.m4a,.wav,.mp3" hidden />
+            </label>
+            <button id="btn-demo" class="btn-secondary" type="button">
+              Simulasi Contoh
+            </button>
+          </div>
+        </div>
+
+        <!-- RESULT CARD -->
+        <div id="result-section" class="card result-card hidden">
+          <div class="result-top">
+            <div>
+              <span class="result-eyebrow">Hasil Deteksi Dominan</span>
+              <div class="result-title-row">
+                <h2 id="res-code">—</h2>
+                <span id="res-meaning" class="meaning-tag">—</span>
+              </div>
+              <p id="res-desc" class="result-desc"></p>
+            </div>
+            <div class="confidence-ring">
+              <span id="res-confidence">0%</span>
+              <small>akurasi</small>
+            </div>
+          </div>
+
+          <div class="scores-breakdown">
+            <h3>Skor Semua Kategori (CryScore)</h3>
+            <div id="scores-list" class="scores-list"></div>
+          </div>
+
+          <div class="guidance-grid">
+            <div class="guidance-box">
+              <h3>Ciri-ciri Tangisan</h3>
+              <ul id="res-features"></ul>
+            </div>
+            <div class="guidance-box">
+              <h3>Saran Tindakan</h3>
+              <ul id="res-solutions"></ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB: PANDUAN -->
+      <section id="tab-guide" class="tab-panel" aria-label="Panduan 5 Suara Tangisan">
+        <div class="card intro-card">
+          <h2>Metode Dunstan Baby Language</h2>
+          <p>
+            Berdasarkan pemetaan pada aplikasi Madsaz untuk bayi usia 0–3 bulan, terdapat 5 refleks suara tangisan utama sebelum bayi menangis keras.
+          </p>
+        </div>
+        <div id="guide-list" class="guide-list"></div>
+      </section>
+
+      <!-- TAB: RIWAYAT -->
+      <section id="tab-history" class="tab-panel" aria-label="Riwayat Deteksi">
+        <div class="history-header">
+          <h2>Riwayat Analisis</h2>
+          <button id="btn-clear-history" class="btn-text" type="button">Hapus Semua</button>
+        </div>
+        <div id="history-list" class="history-list"></div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Navigasi Utama">
+      <button class="nav-btn active" data-tab="tab-detect" type="button">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+          <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+        </svg>
+        <span>Deteksi</span>
+      </button>
+      <button class="nav-btn" data-tab="tab-guide" type="button">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
+        </svg>
+        <span>Panduan DBL</span>
+      </button>
+      <button class="nav-btn" data-tab="tab-history" type="button">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"/>
+          <polyline points="12 6 12 12 16 14"/>
+        </svg>
+        <span>Riwayat</span>
+      </button>
+    </nav>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

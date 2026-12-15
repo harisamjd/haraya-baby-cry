@@ -1,0 +1,18 @@
+{
+  "name": "Madsaz — Penerjemah Tangisan Bayi",
+  "short_name": "Madsaz",
+  "description": "Deteksi dan pemetaan tangisan bayi berdasarkan metode Dunstan Baby Language (DBL) untuk iPhone & mobile browser.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#FAF8F5",
+  "theme_color": "#E07A5F",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
