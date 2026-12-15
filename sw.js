@@ -1,11 +1,16 @@
-const CACHE_NAME = 'madsaz-dbl-v1';
+const CACHE_NAME = 'madsaz-dbl-v2';
 const ASSETS = [
   './',
   './index.html',
   './styles.css',
   './app.js',
   './manifest.json',
-  './icon.svg'
+  './icon.svg',
+  './samples/neh.mp3',
+  './samples/owh.mp3',
+  './samples/eh.mp3',
+  './samples/heh.mp3',
+  './samples/eairh.mp3'
 ];
 
 self.addEventListener('install', (event) => {
