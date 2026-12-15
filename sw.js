@@ -1,4 +1,4 @@
-const CACHE_NAME = 'madsaz-dbl-v2';
+const CACHE_NAME = 'binara-dbl-v3';
 const ASSETS = [
   './',
   './index.html',

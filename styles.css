@@ -2,6 +2,8 @@
   --bg: #FAF8F5;
   --surface: #FFFFFF;
   --surface-soft: #F3EFE9;
+  --bar-bg: rgba(250, 248, 245, 0.9);
+  --nav-bg: rgba(255, 255, 255, 0.94);
   --text: #1E2430;
   --text-muted: #646D7E;
   --border: #E8E1D7;
@@ -10,8 +12,47 @@
   --accent-soft: #FDECE7;
   --sage: #3D8B74;
   --sage-soft: #E5F3EE;
+  --wave-idle: #D5CCC0;
   --radius: 20px;
   --shadow: 0 8px 24px rgba(30, 36, 48, 0.06);
+}
+
+[data-theme="dark"] {
+  --bg: #12151C;
+  --surface: #1B202B;
+  --surface-soft: #242B38;
+  --bar-bg: rgba(18, 21, 28, 0.9);
+  --nav-bg: rgba(27, 32, 43, 0.94);
+  --text: #F1F4F9;
+  --text-muted: #9BA5B7;
+  --border: #2D3545;
+  --accent: #E98B72;
+  --accent-dark: #F4A38D;
+  --accent-soft: rgba(233, 139, 114, 0.16);
+  --sage: #58B89B;
+  --sage-soft: rgba(88, 184, 155, 0.16);
+  --wave-idle: #3D4659;
+  --shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #12151C;
+    --surface: #1B202B;
+    --surface-soft: #242B38;
+    --bar-bg: rgba(18, 21, 28, 0.9);
+    --nav-bg: rgba(27, 32, 43, 0.94);
+    --text: #F1F4F9;
+    --text-muted: #9BA5B7;
+    --border: #2D3545;
+    --accent: #E98B72;
+    --accent-dark: #F4A38D;
+    --accent-soft: rgba(233, 139, 114, 0.16);
+    --sage: #58B89B;
+    --sage-soft: rgba(88, 184, 155, 0.16);
+    --wave-idle: #3D4659;
+    --shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
+  }
 }
 
 * {
@@ -46,7 +87,7 @@ html, body {
   padding: 14px 18px 10px;
   position: sticky;
   top: 0;
-  background: rgba(250, 248, 245, 0.9);
+  background: var(--bar-bg);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   z-index: 10;
@@ -80,13 +121,20 @@ html, body {
   color: var(--text-muted);
 }
 
-.badge-ios {
-  font-size: 0.72rem;
-  font-weight: 600;
-  color: var(--sage);
-  background: var(--sage-soft);
-  padding: 5px 10px;
-  border-radius: 999px;
+.btn-theme {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.btn-theme:active {
+  background: var(--surface-soft);
 }
 
 .main-content {
@@ -506,7 +554,7 @@ html, body {
   transform: translateX(-50%);
   width: 100%;
   max-width: 520px;
-  background: rgba(255, 255, 255, 0.94);
+  background: var(--nav-bg);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border-top: 1px solid var(--border);

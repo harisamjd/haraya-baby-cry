@@ -141,6 +141,36 @@ const resSolutions = document.getElementById('res-solutions');
 const guideList = document.getElementById('guide-list');
 const historyList = document.getElementById('history-list');
 const btnClearHistory = document.getElementById('btn-clear-history');
+const btnTheme = document.getElementById('btn-theme');
+const iconMoon = document.getElementById('icon-moon');
+const iconSun = document.getElementById('icon-sun');
+const metaThemeColor = document.getElementById('meta-theme-color');
+
+const THEME_KEY = 'binara_theme_v1';
+
+function applyTheme(theme) {
+  const isDark = theme === 'dark';
+  document.documentElement.setAttribute('data-theme', theme);
+  iconMoon.classList.toggle('hidden', isDark);
+  iconSun.classList.toggle('hidden', !isDark);
+  if (metaThemeColor) {
+    metaThemeColor.setAttribute('content', isDark ? '#12151C' : '#FAF8F5');
+  }
+  drawIdleWave();
+}
+
+(function initTheme() {
+  const saved = localStorage.getItem(THEME_KEY);
+  const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  applyTheme(saved || (prefersDark ? 'dark' : 'light'));
+})();
+
+btnTheme.addEventListener('click', () => {
+  const current = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+  const next = current === 'dark' ? 'light' : 'dark';
+  localStorage.setItem(THEME_KEY, next);
+  applyTheme(next);
+});
 
 // Navigation Tabs
 document.querySelectorAll('.nav-btn').forEach((btn) => {
@@ -169,8 +199,9 @@ function ensureAudioContext() {
 function drawIdleWave() {
   const w = canvas.width;
   const h = canvas.height;
+  const idleColor = getComputedStyle(document.documentElement).getPropertyValue('--wave-idle').trim() || '#D5CCC0';
   ctx2d.clearRect(0, 0, w, h);
-  ctx2d.strokeStyle = '#D5CCC0';
+  ctx2d.strokeStyle = idleColor;
   ctx2d.lineWidth = 2;
   ctx2d.beginPath();
   ctx2d.moveTo(0, h / 2);

@@ -1,6 +1,6 @@
 {
-  "name": "Madsaz — Penerjemah Tangisan Bayi",
-  "short_name": "Madsaz",
+  "name": "Binara — Penerjemah Tangisan Bayi",
+  "short_name": "Binara",
   "description": "Deteksi dan pemetaan tangisan bayi berdasarkan metode Dunstan Baby Language (DBL) untuk iPhone & mobile browser.",
   "start_url": "./index.html",
   "display": "standalone",
