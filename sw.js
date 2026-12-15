@@ -1,4 +1,4 @@
-const CACHE_NAME = 'binara-dbl-v3';
+const CACHE_NAME = 'binara-dbl-v4';
 const ASSETS = [
   './',
   './index.html',
@@ -31,7 +31,26 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
+
+  const url = new URL(event.request.url);
+  const isMedia = url.pathname.endsWith('.mp3') || url.pathname.endsWith('.svg');
+
+  if (isMedia) {
+    // Cache-first for static audio samples and icon
+    event.respondWith(
+      caches.match(event.request).then((cached) => cached || fetch(event.request))
+    );
+    return;
+  }
+
+  // Network-first for HTML, CSS, JS, manifest so refreshes always get latest updates
   event.respondWith(
-    caches.match(event.request).then((cached) => cached || fetch(event.request))
+    fetch(event.request)
+      .then((resp) => {
+        const clone = resp.clone();
+        caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone));
+        return resp;
+      })
+      .catch(() => caches.match(event.request))
   );
 });
